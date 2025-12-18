@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Add Dish</title>
+    <meta charset="UTF-8">
+</head>
+<body>
+
+<h2>Add new dish</h2>
+
+<form th:action="@{/add-dish}" th:object="${dish}" method="post">
+
+    <input type="text"
+           th:field="*{name}"
+           placeholder="Dish name" />
+
+    <br><br>
+
+    <input type="number"
+           step="0.01"
+           th:field="*{price}"
+           placeholder="Dish price" />
+
+    <br><br>
+
+    <button type="submit">Submit</button>
+</form>
+
+<br>
+
+<p th:text="${message}"></p>
+
+</body>
+</html>
